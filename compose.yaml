@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mentor-mvp-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: mentor_mvp
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_USER: mentor
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3308:3306"
+    volumes:
+      - mentor_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mentor_mysql_data:
